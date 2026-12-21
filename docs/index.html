@@ -1,365 +1,334 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OSCaR</title>
-    <style>
-      :root {
-        --paper: #f7f1e8;
-        --ink: #1f1a17;
-        --accent: #9a3412;
-        --accent-soft: #f1d7bf;
-        --line: #d9c5b0;
-        --card: rgba(255, 252, 247, 0.78);
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        color: var(--ink);
-        background:
-          radial-gradient(circle at top left, #f8dfbe 0, transparent 28%),
-          radial-gradient(circle at bottom right, #e7d8ff 0, transparent 20%),
-          linear-gradient(180deg, #f7f1e8 0%, #efe5d7 100%);
-        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-      }
-      a { color: var(--accent); text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      .shell {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 32px 0 72px;
-      }
-      .topbar {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 18px;
-      }
-      .toplink {
-        padding: 10px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(255, 248, 240, 0.86);
-        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-        font-size: 12px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-      .hero {
-        display: grid;
-        gap: 24px;
-        grid-template-columns: 1.2fr 0.8fr;
-        align-items: stretch;
-      }
-      .panel, .metric {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        backdrop-filter: blur(8px);
-      }
-      .hero-copy { padding: 28px; }
-      .eyebrow {
-        display: inline-block;
-        padding: 6px 12px;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        font-size: 13px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      h1 {
-        margin: 14px 0 12px;
-        font-size: clamp(40px, 7vw, 76px);
-        line-height: 0.95;
-      }
-      .subtitle {
-        margin: 0 0 18px;
-        font-size: 18px;
-        line-height: 1.6;
-        max-width: 60ch;
-      }
-      .actions {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .button {
-        padding: 12px 16px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: #fff8f0;
-        font-weight: 600;
-      }
-      .hero-side {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      .metric {
-        padding: 18px;
-        min-height: 140px;
-      }
-      .metric-label {
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #7c6755;
-      }
-      .metric-value {
-        margin-top: 10px;
-        font-size: 34px;
-        font-weight: 700;
-      }
-      .metric-note {
-        margin-top: 8px;
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      .teaser {
-        margin-top: 28px;
-        overflow: hidden;
-        padding: 0;
-      }
-      .teaser img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      .section {
-        margin-top: 28px;
-        padding: 26px 28px;
-      }
-      .section h2 {
-        margin: 0 0 10px;
-        font-size: 30px;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-      .card {
-        padding: 18px;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        background: rgba(255,255,255,0.48);
-      }
-      .card h3 {
-        margin: 0 0 8px;
-        font-size: 20px;
-      }
-      .mono {
-        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-        font-size: 13px;
-        background: rgba(35, 26, 19, 0.06);
-        padding: 2px 6px;
-        border-radius: 8px;
-      }
-      .foot {
-        margin-top: 28px;
-        font-size: 14px;
-        color: #6d5b4c;
-      }
-      @media (max-width: 900px) {
-        .hero, .grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="shell">
-      <div class="topbar">
-        <a class="toplink" href="https://aclanthology.org/2024.findings-naacl.226.pdf">Paper PDF</a>
-        <a class="toplink" href="https://arxiv.org/abs/2402.17128">arXiv</a>
-        <a class="toplink" href="https://github.com/nguyennm1024/OSCaR">GitHub</a>
-        <a class="toplink" href="https://huggingface.co/datasets/ali-vosoughi/oscar-dataset">Dataset</a>
-        <a class="toplink" href="https://huggingface.co/ali-vosoughi">Models</a>
-      </div>
-      <section class="hero">
-        <div class="panel hero-copy">
-          <div class="eyebrow">NAACL 2024</div>
-          <h1>OSCaR</h1>
-          <p class="subtitle">
-            Object State Captioning and State Change Representation for egocentric video.
-            The public release includes training code, inference and evaluation code,
-            a Hugging Face dataset, and model weights for the OSCaR benchmark.
-          </p>
-          <div class="actions">
-            <a class="button" href="https://github.com/nguyennm1024/OSCaR">GitHub Repo</a>
-            <a class="button" href="https://aclanthology.org/2024.findings-naacl.226.pdf">Paper PDF</a>
-            <a class="button" href="https://arxiv.org/abs/2402.17128">arXiv</a>
-            <a class="button" href="https://huggingface.co/datasets/ali-vosoughi/oscar-dataset">Dataset</a>
-            <a class="button" href="https://huggingface.co/ali-vosoughi">Models</a>
-          </div>
-        </div>
-        <div class="hero-side">
-          <div class="metric">
-            <div class="metric-label">Annotated Segments</div>
-            <div class="metric-value">14,084</div>
-            <div class="metric-note">Paper-reported OSCaR dataset scale across EPIC-KITCHENS and Ego4D.</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">Benchmark Videos</div>
-            <div class="metric-value">500</div>
-            <div class="metric-note">Human-verified benchmark set with four captions per video.</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">Fine-Tune Entries</div>
-            <div class="metric-value">28,308</div>
-            <div class="metric-note">Image-level LLaVA conversation entries in the local OSCaR fine-tune manifest.</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">Backbone</div>
-            <div class="metric-value">LLaVA 1.5</div>
-            <div class="metric-note">Vicuna 7B and 13B with CLIP ViT-L/336 and LoRA rank <span class="mono">128</span>.</div>
-          </div>
-        </div>
-      </section>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSCaR: Object State Captioning and State Change Representation</title>
+  <meta name="description" content="OSCaR is a dataset and benchmark for describing how objects change state in egocentric video, using natural language. NAACL 2024.">
+  <meta property="og:title" content="OSCaR: Object State Captioning and State Change Representation">
+  <meta property="og:description" content="A dataset and benchmark for describing object states and state changes in egocentric video. NAACL 2024.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nguyennm1024.github.io/OSCaR/">
+  <meta property="og:image" content="https://nguyennm1024.github.io/OSCaR/assets/oscar-fig2-example.webp">
+  <link rel="canonical" href="https://nguyennm1024.github.io/OSCaR/">
+  <link rel="icon" type="image/png" href="https://nguyennm1024.github.io/images/buffalo_icon.png">
+  <style>
+    :root {
+      --text: #1e293b;
+      --text-2: #475569;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-code: #f1f5f9;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.65 var(--font);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 
-      <section class="panel teaser">
-        <img src="assets/oscar-teaser.svg" alt="OSCaR teaser showing source datasets, pipeline, and public release artifacts" />
-      </section>
+    .wrap { width: min(720px, calc(100% - 32px)); margin: 0 auto; }
+    .wide { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
 
-      <section class="panel section">
-        <h2>Release Components</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Code</h3>
-            <p>Public training, inference, evaluation, and data-preparation code, packaged with UV-based install instructions.</p>
-          </article>
-          <article class="card">
-            <h3>Dataset</h3>
-            <p>OSCaR assets, manifests, benchmark splits, and metadata prepared for the Hugging Face dataset release.</p>
-          </article>
-          <article class="card">
-            <h3>Weights</h3>
-            <p>Released projector checkpoints and LoRA adapter repos, plus code to build merged models locally if needed.</p>
-          </article>
-        </div>
-      </section>
+    /* Header */
+    header { text-align: center; padding: 56px 0 28px; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4.6vw, 2.6rem);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .venue { margin: 0 0 18px; color: var(--text-2); font-size: 1.05rem; }
+    .authors { margin: 0; font-size: 1.05rem; line-height: 1.8; }
+    .authors a { white-space: nowrap; }
+    .authors sup, .affil sup { font-size: 0.7em; color: var(--muted); }
+    .affil { margin: 6px 0 0; color: var(--text-2); font-size: 0.95rem; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .links a {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-      <section class="panel section">
-        <h2>Most Common Workflows</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Run A Released Model</h3>
-            <p><span class="mono">huggingface-cli download ali-vosoughi/oscar-llava-v1.5-13b-oscar-adapter --local-dir ../oscar-llava-v1.5-13b-oscar-adapter</span></p>
-            <p>Then load it with <span class="mono">--model-base lmsys/vicuna-13b-v1.5</span>.</p>
-          </article>
-          <article class="card">
-            <h3>Use The Dataset</h3>
-            <p><span class="mono">huggingface-cli download ali-vosoughi/oscar-dataset --repo-type dataset --local-dir ../oscar-dataset</span></p>
-            <p>Use <span class="mono">DATASET_ROOT=../oscar-dataset</span> and <span class="mono">PATH_PREFIX=$DATASET_ROOT/data</span>.</p>
-          </article>
-          <article class="card">
-            <h3>Reproduce Training</h3>
-            <p>Download a released projector repo, point <span class="mono">MM_PROJECTOR_PATH</span> to <span class="mono">mm_projector.bin</span>, then run the public fine-tune scripts.</p>
-          </article>
-        </div>
-      </section>
+    /* Teaser */
+    .lead { margin: 8px auto 20px; text-align: center; color: var(--text-2); }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 10px; font-size: 0.92rem; line-height: 1.55; color: var(--text-2); }
+    figcaption b { color: var(--text); }
+    .teaser img { border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 
-      <section class="panel section">
-        <h2>Release Links</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Dataset</h3>
-            <p><a href="https://huggingface.co/datasets/ali-vosoughi/oscar-dataset">ali-vosoughi/oscar-dataset</a></p>
-          </article>
-          <article class="card">
-            <h3>Adapters</h3>
-            <p><a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-7b-oscar-adapter">7B OSCaR adapter</a><br />
-            <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-13b-oscar-adapter">13B OSCaR adapter</a><br />
-            <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-13b-mixed-adapter">13B mixed adapter</a></p>
-          </article>
-          <article class="card">
-            <h3>Projectors</h3>
-            <p><a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-7b-projector">7B projector</a><br />
-            <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-13b-projector">13B projector</a></p>
-          </article>
-        </div>
-      </section>
+    /* Sections */
+    section { padding: 34px 0 6px; }
+    h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.3; font-weight: 700; }
+    h3 { margin: 26px 0 8px; font-size: 1.1rem; font-weight: 700; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 14px; padding-left: 1.3em; }
+    li { margin-bottom: 6px; }
+    .abstract p { text-align: justify; hyphens: auto; }
 
-      <section class="panel section">
-        <h2>Source Datasets</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>EPIC-KITCHENS</h3>
-            <p><a href="https://epic-kitchens.github.io/">Official dataset page</a></p>
-          </article>
-          <article class="card">
-            <h3>Ego4D</h3>
-            <p><a href="https://ego4d-data.org/">Official dataset page</a></p>
-          </article>
-          <article class="card">
-            <h3>Provenance</h3>
-            <p>The released OSCaR frames and clip-level assets are derived from EPIC-KITCHENS and Ego4D source videos.</p>
-          </article>
-        </div>
-      </section>
+    /* Tables */
+    .table-scroll { overflow-x: auto; margin: 6px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; line-height: 1.45; }
+    th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    thead th { border-bottom: 2px solid var(--text); font-weight: 700; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.ours td { background: var(--bg-alt); }
+    td b { font-weight: 700; }
+    .note { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
 
-      <section class="panel section">
-        <h2>Use The Dataset</h2>
-        <p>Download the Hugging Face dataset locally, set <span class="mono">DATASET_ROOT</span>, then use the preserved manifests and splits with the public train and eval scripts.</p>
-        <p class="mono">huggingface-cli download ali-vosoughi/oscar-dataset --repo-type dataset --local-dir ../oscar-dataset</p>
-        <p class="mono">export DATASET_ROOT=../oscar-dataset</p>
-        <p class="mono">export PATH_PREFIX="$DATASET_ROOT/data"</p>
-        <p>The main entry files are <span class="mono">manifests/llava_data.json</span>, <span class="mono">splits/data_mapping_final_EK_test.csv</span>, and <span class="mono">metadata/segment_index.csv</span>.</p>
-        <p><a href="https://github.com/nguyennm1024/OSCaR/blob/main/TRAIN.md">Training guide</a> and <a href="https://github.com/nguyennm1024/OSCaR/blob/main/EVAL.md">evaluation guide</a>.</p>
-      </section>
+    /* Code */
+    code { font: 0.88em var(--mono); background: var(--bg-code); padding: 1px 5px; border-radius: 4px; }
+    pre {
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      background: var(--bg-code);
+      border-radius: 6px;
+      overflow-x: auto;
+      font: 0.85rem/1.55 var(--mono);
+    }
+    pre code { background: none; padding: 0; font: inherit; }
+    .bib { position: relative; }
+    .copy {
+      position: absolute; top: 8px; right: 8px;
+      padding: 4px 10px;
+      border: 1px solid var(--line); border-radius: 4px;
+      background: var(--bg); color: var(--text-2);
+      font: 600 0.78rem var(--font);
+      cursor: pointer;
+    }
+    .copy:hover { border-color: var(--accent); color: var(--accent); }
 
-      <section class="panel section">
-        <h2>Quickstart</h2>
-        <p>Install the public environment with UV:</p>
-        <p class="mono">uv venv --python 3.10 .venv && source .venv/bin/activate && uv pip install -e .[train,inference,eval,release]</p>
-        <p>Training, inference, and evaluation entrypoints are documented in the repository root:</p>
-        <p><a href="https://github.com/nguyennm1024/OSCaR/blob/main/TRAIN.md">TRAIN.md</a>,
-        <a href="https://github.com/nguyennm1024/OSCaR/blob/main/INFERENCE.md">INFERENCE.md</a>,
-        <a href="https://github.com/nguyennm1024/OSCaR/blob/main/EVAL.md">EVAL.md</a>.</p>
-      </section>
+    footer { margin-top: 36px; padding: 22px 0 56px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--text-2); }
+    footer p { margin-bottom: 10px; }
 
-      <section class="panel section">
-        <h2>Authors</h2>
-        <p>
-          <a href="https://nguyennm1024.github.io/">Nguyen Nguyen</a>,
-          <a href="https://jing.vision/">Jing Bi</a>,
-          <a href="https://alivosoughi.com/">Ali Vosoughi</a>,
-          <a href="http://www.yapengtian.com/">Yapeng Tian</a>,
-          <a href="http://pooyanfazli.com/">Pooyan Fazli</a>,
-          <a href="http://www.cs.rochester.edu/~cxu22/">Chenliang Xu</a>
-        </p>
-      </section>
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      header { padding-top: 36px; }
+      .abstract p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
 
-      <section class="panel section">
-        <h2>Acknowledgments</h2>
-        <p>
-          OSCaR builds on the LLaVA codebase and training stack. We thank the
-          LLaVA team for their open-source release and the strong baseline it
-          provided for this work.
-        </p>
-        <p>
-          OSCaR also builds on source video data from
-          <a href="https://epic-kitchens.github.io/">EPIC-KITCHENS</a> and
-          <a href="https://ego4d-data.org/">Ego4D</a>. We thank those teams for
-          releasing the datasets from which the OSCaR frames and clips are derived.
-        </p>
-        <p>
-          Approved for public release; distribution is unlimited.
-        </p>
-        <p>
-          This work has been supported by the Defense Advanced Research Projects
-          Agency (DARPA) under Contract <span class="mono">HR00112220003</span>.
-          The content of the information does not necessarily reflect the
-          position of the Government, and no official endorsement should be
-          inferred.
-        </p>
-      </section>
+<header class="wide">
+  <h1>OSCaR: Object State Captioning and State Change Representation</h1>
+  <p class="venue">NAACL 2024</p>
+  <p class="authors">
+    <a href="https://nguyennm1024.github.io/">Nguyen Nguyen</a><sup>1</sup>,
+    <a href="https://jing.vision/">Jing Bi</a><sup>1</sup>,
+    <a href="https://alivosoughi.com/">Ali Vosoughi</a><sup>1</sup>,
+    <a href="http://www.yapengtian.com/">Yapeng Tian</a><sup>2</sup>,
+    <a href="http://pooyanfazli.com/">Pooyan Fazli</a><sup>3</sup>,
+    <a href="http://www.cs.rochester.edu/~cxu22/">Chenliang Xu</a><sup>1</sup>
+  </p>
+  <p class="affil"><sup>1</sup>University of Rochester &nbsp; <sup>2</sup>University of Texas at Dallas &nbsp; <sup>3</sup>Arizona State University</p>
+  <ul class="links">
+    <li><a href="https://aclanthology.org/2024.findings-naacl.226.pdf">Paper</a></li>
+    <li><a href="https://arxiv.org/abs/2402.17128">arXiv</a></li>
+    <li><a href="https://github.com/nguyennm1024/OSCaR">Code</a></li>
+    <li><a href="https://huggingface.co/datasets/ali-vosoughi/oscar-dataset">Dataset</a></li>
+    <li><a href="https://huggingface.co/ali-vosoughi">Models</a></li>
+  </ul>
+</header>
 
-      <p class="foot">
-        OSCaR is released as a coordinated GitHub + Hugging Face project surface.
-        The code repository intentionally excludes large data and weight payloads.
-      </p>
-    </main>
-  </body>
+<main>
+
+  <section class="wide" aria-label="Example" style="padding-top:8px">
+    <p class="lead">Given frames from an egocentric clip, OSCaR describes an object&rsquo;s state in each frame, how that state changes, and why.</p>
+    <figure class="teaser">
+      <a href="assets/oscar-fig2-example.webp" title="Open full-size figure">
+        <img src="assets/oscar-fig2-example.webp" width="1760" height="700"
+             alt="Three frames of a cooking clip in which a pear slice is moved across a cutting board. Each frame has a question and a detailed answer describing the slice's state. A fourth panel shows a question about the whole sequence and its answer.">
+      </a>
+      <figcaption><b>Figure 2 of the paper.</b> Descriptions of the object&rsquo;s state in frames 1&ndash;3, and a reasoning question about the state change across the sequence. Click to enlarge.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap abstract" aria-labelledby="abstract-h">
+    <h2 id="abstract-h">Abstract</h2>
+    <p>The capability of intelligent models to extrapolate and comprehend changes in object states is a crucial yet demanding aspect of AI research, particularly through the lens of human interaction in real-world settings. This task involves describing complex visual environments, identifying active objects, and interpreting their changes as conveyed through language. Traditional methods, which isolate object captioning and state change detection, offer a limited view of dynamic environments. Moreover, relying on a small set of symbolic words to represent changes has restricted the expressiveness of language. To address these challenges, in this paper, we introduce the Object State Captioning and State Change Representation (OSCaR) dataset and benchmark. OSCaR consists of 14,084 annotated video segments with nearly 1,000 unique objects from various egocentric video collections. It sets a new testbed for evaluating Multimodal Large Language Models (MLLMs). Our experiments demonstrate that while MLLMs show some skill, they lack a full understanding of object state changes. The benchmark includes a fine-tuned model that, despite initial capabilities, requires significant improvements in accuracy and generalization ability for effective understanding of these changes.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="contrib-h">
+    <h2 id="contrib-h">Contributions</h2>
+    <ul>
+      <li><b>A new problem.</b> Understanding object states and state changes through natural language, instead of a small set of symbolic labels.</li>
+      <li><b>A data pipeline.</b> It turns simple annotations (a frame range and a short verb&ndash;noun label) into detailed captions, multiple-choice questions and visual dialogues, using GPT-4V. It applies to both images and video.</li>
+      <li><b>A dataset and benchmark.</b> OSCaR covers captioning, visual question answering, visual dialogue and reasoning, with fine-tuned LLaVA models as baselines.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="build-h">
+    <h2 id="build-h">How the data is built</h2>
+    <ol>
+      <li><b>Pick clips where something changes.</b> From EPIC-KITCHENS, we keep verbs likely to change an object&rsquo;s state (e.g. open, wash, cut, mix) &mdash; 69 verb classes covering 650 verbs. From Ego4D, we keep segments tagged <code>object_of_change</code>.</li>
+      <li><b>Add a weak human annotation.</b> The start and end frames of the state change, and a short description such as &ldquo;washing tray&rdquo;.</li>
+      <li><b>Prompt GPT-4V with that context.</b> Without the annotation GPT-4V is often ambiguous about which object matters. With it, GPT-4V writes captions for the object&rsquo;s state before, during and after the action, and for the change between them.</li>
+      <li><b>Derive more tasks from the captions.</b> Multiple-choice questions and multi-turn visual conversations.</li>
+      <li><b>Verify a benchmark subset by hand.</b> 500 videos, each with four human-verified captions.</li>
+    </ol>
+
+    <h3>Evaluation sets</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Set</th><th>Size</th><th>What it tests</th></tr></thead>
+        <tbody>
+          <tr><td>Human-verified benchmark</td><td>500 videos &times; 4 captions</td><td>Caption quality against a human-checked reference (EPIC-KITCHENS and Ego4D)</td></tr>
+          <tr><td>Unseen cooking objects</td><td>2,485 videos, 1,024 objects not in training; 344 videos annotated by GPT-4V for evaluation</td><td>Generalization to new objects in the training domain</td></tr>
+          <tr><td>Other domains</td><td>356 Ego4D videos from 51 domains (10 per domain), annotated by GPT-4V</td><td>Generalization beyond cooking (e.g. bike repair, laundry, baking)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="results-h">
+    <h2 id="results-h">Results</h2>
+    <p>We fine-tune LLaVA-1.5 (Vicuna 7B and 13B, CLIP ViT-L/14-336, LoRA rank 128) on OSCaR data, either alone or mixed with LLaVA&rsquo;s original instruction data. We compare with BLIP, BLIP-2, LaViLa, Video-LLaMA and the original LLaVA-1.5.</p>
+  </section>
+
+  <section class="wide" aria-label="Figure 1">
+    <figure style="max-width:560px;margin:0 auto">
+      <img src="assets/oscar-fig1-radar.png" width="790" height="780"
+           alt="Radar chart comparing GPT-4, OSCaR 13B, LLaVA 13B, BLIP-2, BLIP-1, LaViLa and Video-LLaMA on reasoning, overall, helpfulness, details and accuracy. GPT-4 is highest, OSCaR 13B is close behind, LLaVA 13B is clearly lower, and the rest are near the centre.">
+      <figcaption><b>Figure 1 of the paper.</b> Ratings from a GPT-4V judge on five criteria (0&ndash;100).</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" aria-label="Results tables">
+    <h3>GPT-4V-judged scores</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Criterion</th><th class="num">LLaVA</th><th class="num">OSCaR</th><th class="num">GPT-4V</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy</td><td class="num">53.60</td><td class="num">82.93</td><td class="num">94.04</td></tr>
+          <tr><td>Helpfulness</td><td class="num">51.63</td><td class="num">80.78</td><td class="num">92.83</td></tr>
+          <tr><td>Reasoning</td><td class="num">53.64</td><td class="num">79.20</td><td class="num">87.22</td></tr>
+          <tr><td>Detail</td><td class="num">40.56</td><td class="num">87.30</td><td class="num">89.14</td></tr>
+          <tr><td><b>Overall</b></td><td class="num"><b>51.96</b></td><td class="num"><b>80.92</b></td><td class="num"><b>90.72</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Table 4 of the paper.</p>
+
+    <h3>Text-generation metrics, cooking domain</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Model</th><th class="num">BLEU</th><th class="num">ROUGE-1</th><th class="num">ROUGE-2</th><th class="num">ROUGE-L</th></tr></thead>
+        <tbody>
+          <tr><td>LaViLa</td><td class="num">0.006</td><td class="num">3.30</td><td class="num">0.26</td><td class="num">3.27</td></tr>
+          <tr><td>BLIP-1</td><td class="num">0.008</td><td class="num">1.38</td><td class="num">0.08</td><td class="num">1.35</td></tr>
+          <tr><td>BLIP-2</td><td class="num">0.10</td><td class="num">11.53</td><td class="num">2.12</td><td class="num">10.51</td></tr>
+          <tr><td>Video-LLaMA</td><td class="num">1.00</td><td class="num">17.75</td><td class="num">2.69</td><td class="num">16.02</td></tr>
+          <tr><td>LLaVA-1.5 13B</td><td class="num">3.72</td><td class="num">27.09</td><td class="num">6.59</td><td class="num">24.01</td></tr>
+          <tr><td>LLaVA-1.5 7B</td><td class="num">3.23</td><td class="num">25.37</td><td class="num">6.22</td><td class="num">22.60</td></tr>
+          <tr class="ours"><td>OSCaR 13B (OSCaR data)</td><td class="num">5.28</td><td class="num">27.93</td><td class="num">7.67</td><td class="num">24.45</td></tr>
+          <tr class="ours"><td>OSCaR 7B (OSCaR data)</td><td class="num">5.10</td><td class="num">28.27</td><td class="num">7.42</td><td class="num">24.77</td></tr>
+          <tr class="ours"><td>OSCaR 13B (mixed data)</td><td class="num">5.76</td><td class="num">29.26</td><td class="num">8.24</td><td class="num">25.78</td></tr>
+          <tr class="ours"><td>OSCaR 7B (mixed data)</td><td class="num"><b>5.79</b></td><td class="num"><b>29.94</b></td><td class="num"><b>8.34</b></td><td class="num"><b>26.24</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Table 2 of the paper. &ldquo;Mixed&rdquo; means OSCaR data combined with the original LLaVA data.</p>
+
+    <p>Fine-tuning on OSCaR improves every metric over the original LLaVA-1.5. In a human study where people picked the best captions among seven models, OSCaR was picked 73.9% of the time, against 82.5% for GPT-4V and 31.8% for LLaVA. A gap to GPT-4V remains (overall 80.9 vs. 90.7 above). On unseen objects and on other domains, scores stay close to the main results (Table 3 of the paper), though we note that the open domain is still challenging.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="limits-h">
+    <h2 id="limits-h">Limitations</h2>
+    <ul>
+      <li><b>Generated data is imperfect.</b> In our human check of 500 GPT-4V descriptions, about 71% were rated fully or mostly complete, and 14% were rated incomplete, misleading or hallucinated.</li>
+      <li><b>Open-world sets are not human-corrected.</b> The unseen-object and other-domain sets are annotated by GPT-4V; only the 500-video benchmark is human-verified.</li>
+      <li><b>No audio, and long-term tracking is hard.</b> The data has no audio, and tracking state changes over long periods remains difficult for current LLM-based models.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="release-h">
+    <h2 id="release-h">Code, data and models</h2>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          <tr><td><b>Code</b></td><td><a href="https://github.com/nguyennm1024/OSCaR">nguyennm1024/OSCaR</a> &mdash; training, inference, evaluation and data preparation. Guides: <a href="https://github.com/nguyennm1024/OSCaR/blob/main/TRAIN.md">TRAIN</a>, <a href="https://github.com/nguyennm1024/OSCaR/blob/main/INFERENCE.md">INFERENCE</a>, <a href="https://github.com/nguyennm1024/OSCaR/blob/main/EVAL.md">EVAL</a>.</td></tr>
+          <tr><td><b>Dataset</b></td><td><a href="https://huggingface.co/datasets/ali-vosoughi/oscar-dataset">ali-vosoughi/oscar-dataset</a> &mdash; frames and clip assets, manifests, benchmark splits and metadata.</td></tr>
+          <tr><td><b>Adapters</b></td><td>LoRA: <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-7b-oscar-adapter">7B OSCaR</a>, <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-13b-oscar-adapter">13B OSCaR</a>, <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-13b-mixed-adapter">13B mixed</a></td></tr>
+          <tr><td><b>Projectors</b></td><td><a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-7b-projector">7B</a>, <a href="https://huggingface.co/ali-vosoughi/oscar-llava-v1.5-13b-projector">13B</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The dataset&rsquo;s frames and clips are derived from <a href="https://epic-kitchens.github.io/">EPIC-KITCHENS</a> and <a href="https://ego4d-data.org/">Ego4D</a> source videos. Merged full-model checkpoints are not part of the current release.</p>
+
+    <h3>Quickstart</h3>
+<pre><code>uv venv --python 3.10 .venv &amp;&amp; source .venv/bin/activate
+uv pip install -e .[train,inference,eval,release]
+
+huggingface-cli download ali-vosoughi/oscar-dataset --repo-type dataset --local-dir ../oscar-dataset
+export DATASET_ROOT=../oscar-dataset</code></pre>
+    <p>Main entry files in the dataset: <code>manifests/llava_data.json</code>, <code>splits/data_mapping_final_EK_test.csv</code>, <code>metadata/segment_index.csv</code>.</p>
+  </section>
+
+  <section class="wrap bib-section" aria-labelledby="cite-h">
+    <h2 id="cite-h">Citation</h2>
+    <div class="bib">
+      <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code id="bibtex">@inproceedings{nguyen-etal-2024-oscar,
+    title = "{OSC}a{R}: Object State Captioning and State Change Representation",
+    author = "Nguyen, Nguyen  and
+      Bi, Jing  and
+      Vosoughi, Ali  and
+      Tian, Yapeng  and
+      Fazli, Pooyan  and
+      Xu, Chenliang",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {NAACL} 2024",
+    month = jun,
+    year = "2024",
+    address = "Mexico City, Mexico",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.findings-naacl.226/",
+    doi = "10.18653/v1/2024.findings-naacl.226",
+    pages = "3565--3576"
+}</code></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><b>Acknowledgments.</b> OSCaR builds on the <a href="https://github.com/haotian-liu/LLaVA">LLaVA</a> codebase and training stack. We thank the LLaVA team for their open-source release and the strong baseline it provided. OSCaR also builds on source video data from <a href="https://epic-kitchens.github.io/">EPIC-KITCHENS</a> and <a href="https://ego4d-data.org/">Ego4D</a>; we thank those teams for releasing the datasets from which the OSCaR frames and clips are derived.</p>
+  <p>Approved for public release; distribution is unlimited. This work has been supported by the Defense Advanced Research Projects Agency (DARPA) under Contract <code>HR00112220003</code>. The content of the information does not necessarily reflect the position of the Government, and no official endorsement should be inferred.</p>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.copy');
+    var src = document.getElementById('bibtex');
+    if (!btn || !src) return;
+    btn.addEventListener('click', function () {
+      try {
+        navigator.clipboard.writeText(src.textContent).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+        });
+      } catch (e) { /* clipboard unavailable: user can select the text manually */ }
+    });
+  })();
+</script>
+</body>
 </html>
